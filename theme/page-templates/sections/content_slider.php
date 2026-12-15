@@ -15,11 +15,11 @@ $content_id = get_sub_field('content_id');
             <div class="swiper min-w-0 w-full h-[363px] lg:h-auto" x-ref="swiper">
                 <div class="swiper-wrapper">
                     <?php foreach( $slides as $slide ): ?>
-                    <div class="swiper-slide">
+                    <div class="swiper-slide relative">
                         <?php
                         ds_render_component('image', [
                             'image'     => ds_get_image_data_from_id($slide['image'], 'large'),
-                            'css_class' => 'size-full object-cover',
+                            'css_class' => 'absolute inset-0 size-full object-cover',
                         ]);
                         ?>
                     </div>

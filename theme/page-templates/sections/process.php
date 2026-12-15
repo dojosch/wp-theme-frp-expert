@@ -23,7 +23,7 @@
         <?php
         ds_render_component('image', [
             'image'     => ds_get_image_data_from_sub_field('image', 'full'),
-            'css_class' => 'w-full aspect-[390/411] object-cover object-bottom lg:absolute lg:top-0 lg:right-0 lg:h-full lg:w-[calc(50%_-_min(100%,1500px)_/_6)] lg:aspect-auto',
+            'css_class' => 'w-full min-h-0 aspect-[390/411] object-cover object-bottom lg:absolute lg:top-0 lg:right-0 lg:h-full lg:w-[calc(50%_-_min(100%,1500px)_/_6)] lg:aspect-auto',
         ]);
         ?>
     </div>

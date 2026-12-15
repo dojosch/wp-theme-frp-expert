@@ -2,7 +2,7 @@
 <div class="ds-background absolute inset-x-0 top-0 bottom-[142.5px] lg:bottom-[47px]" aria-hidden="true"></div>
 
 <div class="ds-section relative pt-[234px] pb-[12.5px] lg:pt-[160px] lg:pb-[109px] lg:w-full lg:flex-1 lg:justify-end flex flex-col gap-[30px]">
-    <div class="flex flex-col gap-[20px] lg:gap-[24px]">
+    <div class="flex flex-col gap-[20px] lg:gap-[24px] lg:max-w-[calc(66.666%-40px)]">
         <?php
         ds_render_component('heading', [
             'heading'   => get_sub_field('heading'),
