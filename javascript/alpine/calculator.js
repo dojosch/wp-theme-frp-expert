@@ -3,6 +3,9 @@ const currencyFormat = new Intl.NumberFormat('de-DE', {
 	maximumFractionDigits: 2,
 });
 
+const BASE_PRICE = 45000;
+const HOURLY_RATE = 46; // 1.3 * 60,000 / 1,700h ≈ 46 €/h
+
 export const initCalculator = (config = {}) => {
 	return {
 		active: 0,
@@ -14,10 +17,32 @@ export const initCalculator = (config = {}) => {
 			return range > 0 ? (slider.value - slider.min) / range : 0;
 		},
 
-		// Placeholder until the calculation logic exists: the values from the design.
-		// Read the inputs from this.modes[this.active].sliders (by `key`) once it does.
 		get results() {
-			return { cost: 825, comparison: 5500, savings: 4675 };
+			const mode = this.modes[this.active];
+			const sliders = mode?.sliders ?? [];
+
+			if (sliders.length < 2) {
+				return { comparison: 0, savings: -BASE_PRICE };
+			}
+
+			const first = Number(sliders[0]?.value) || 0;
+			const second = Number(sliders[1]?.value) || 0;
+
+			// Determine if internal (multiply by 46 €/h) or external
+			const unit = (sliders[1]?.unit ?? '').trim().toLowerCase();
+			const key = (sliders[1]?.key ?? '').trim().toLowerCase();
+			const isInternal =
+				mode?.type === 'internal' ||
+				['h', 'std', 'std.', 'stunden'].includes(unit) ||
+				['hours', 'aufwand', 'stunden'].includes(key);
+
+			const comparison = isInternal
+				? first * second * HOURLY_RATE
+				: first * second;
+
+			const savings = comparison - BASE_PRICE;
+
+			return { comparison, savings };
 		},
 
 		formatCurrency(value) {

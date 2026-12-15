@@ -1,13 +1,16 @@
 <?php
 $modes = get_sub_field('modes') ?: [];
+$default_no_savings_text = __('Bei Ihrem aktuellen Projekt-Volumen lohnt sich FibreVessel nur bedingt, kontaktieren Sie uns gerne für ein individuelles Angebot.', 'ds-starter');
+
 $config = [
     'modes' => array_map(fn($mode) => [
+        'type'    => $mode['type'] ?? '',
         'sliders' => array_map(fn($slider) => [
-            'key'   => $slider['key'],
-            'unit'  => $slider['unit'],
-            'min'   => (float) $slider['min'],
-            'max'   => (float) $slider['max'],
-            'value' => (float) $slider['value'],
+            'key'   => $slider['key'] ?? '',
+            'unit'  => $slider['unit'] ?? '',
+            'min'   => (float) ($slider['min'] ?? 0),
+            'max'   => (float) ($slider['max'] ?? 0),
+            'value' => (float) ($slider['value'] ?? 0),
         ], $mode['sliders'] ?: []),
     ], $modes),
 ];
@@ -42,7 +45,7 @@ $config = [
                 :class="active === <?php echo (int) $index; ?> ? 'font-semibold border-b-2 border-ds-accent' : 'border-b border-[#d9d9d9]'"
                 :aria-selected="active === <?php echo (int) $index; ?>" @click="active = <?php echo (int) $index; ?>">
                 <img src="<?php echo esc_url(ds_get_theme_icon_url('arrow-right-16.svg')); ?>" alt="" class="shrink-0">
-                <?php echo esc_html($mode['label']); ?>
+                <?php echo esc_html($mode['label'] ?? ''); ?>
             </button>
             <?php endforeach; ?>
         </div>
@@ -54,7 +57,7 @@ $config = [
         x-show="active === <?php echo (int) $index; ?>" <?php echo 0 === $index ? '' : 'x-cloak'; ?>>
         <?php
         ds_render_component('heading', [
-            'heading'   => ['heading' => $mode['heading'], 'heading_tag' => 'h3'],
+            'heading'   => ['heading' => $mode['heading'] ?? '', 'heading_tag' => 'h3'],
             'css_class' => 'font-medium text-[18px] tracking-[-0.18px] leading-[1.2] lg:text-ds-24 lg:tracking-[-0.24px]',
         ]);
         ?>
@@ -68,7 +71,7 @@ $config = [
             <div class="flex flex-col gap-[20px] px-[16px] pt-[16px] pb-[20px] rounded-[5px] bg-ds-white">
                 <div class="flex flex-row items-center justify-between gap-[10px] text-ds-accent text-[11px] tracking-[-0.11px] leading-[1.2] lg:text-ds-14 lg:tracking-[-0.14px]">
                     <label for="<?php echo esc_attr($slider_id); ?>">
-                        <?php echo esc_html($slider['label']); ?>
+                        <?php echo esc_html($slider['label'] ?? ''); ?>
                     </label>
                     <span class="shrink-0 whitespace-nowrap font-medium"
                         x-text="`${<?php echo esc_attr($model); ?>.value} ${<?php echo esc_attr($model); ?>.unit}`.trim()"></span>
@@ -83,31 +86,36 @@ $config = [
                     </div>
                     <input type="range" class="absolute inset-x-0 top-1/2 -translate-y-1/2 w-full h-[24px] m-0 opacity-0 cursor-pointer"
                         id="<?php echo esc_attr($slider_id); ?>"
-                        min="<?php echo esc_attr($slider['min']); ?>" max="<?php echo esc_attr($slider['max']); ?>"
-                        step="<?php echo esc_attr($slider['step'] ?: 1); ?>"
+                        min="<?php echo esc_attr($slider['min'] ?? 0); ?>" max="<?php echo esc_attr($slider['max'] ?? 100); ?>"
+                        step="<?php echo esc_attr(($slider['step'] ?? 0) ?: 1); ?>"
                         x-model.number="<?php echo esc_attr($model); ?>.value">
                 </div>
             </div>
             <?php endforeach; ?>
 
-            <div class="grid grid-cols-2 gap-[5px] lg:gap-[10px]">
-                <?php foreach( ['cost_label' => 'cost', 'comparison_label' => 'comparison'] as $label_field => $result ): ?>
-                <div class="min-h-[100px] lg:min-h-0 flex flex-col justify-between gap-[12px] p-[20px] rounded-[5px] border border-ds-light-accent bg-ds-white leading-[1.2]">
-                    <div class="text-ds-accent text-[11px] tracking-[-0.11px] lg:text-ds-14 lg:tracking-[-0.14px]">
-                        <?php echo esc_html($mode[$label_field]); ?>
-                    </div>
-                    <div class="font-medium text-[18px] tracking-[-0.36px] lg:text-ds-24 lg:tracking-[-0.48px]"
-                        x-text="formatCurrency(results.<?php echo esc_attr($result); ?>)"></div>
+            <div class="min-h-[100px] lg:min-h-0 flex flex-col justify-between gap-[12px] p-[20px] rounded-[5px] border border-ds-light-accent bg-ds-white leading-[1.2]">
+                <div class="text-ds-accent text-[11px] tracking-[-0.11px] lg:text-ds-14 lg:tracking-[-0.14px]">
+                    <?php echo esc_html($mode['comparison_label'] ?? ''); ?>
                 </div>
-                <?php endforeach; ?>
+                <div class="font-medium text-[18px] tracking-[-0.36px] lg:text-ds-24 lg:tracking-[-0.48px]"
+                    x-text="formatCurrency(results.comparison)"></div>
             </div>
 
-            <div class="flex flex-col items-center gap-[5px] lg:gap-[12px] px-[32px] py-[20px] lg:py-[32px] rounded-[5px] bg-ds-accent text-ds-white text-center leading-[1.2]">
-                <div class="text-[11px] tracking-[-0.11px] lg:text-ds-14 lg:tracking-[-0.14px]">
-                    <?php echo esc_html($mode['savings_label']); ?>
-                </div>
-                <div class="font-medium text-ds-28 tracking-[-0.56px] lg:text-[32px] lg:tracking-[-0.64px]"
-                    x-text="formatCurrency(results.savings)"></div>
+            <div class="min-h-[92px] lg:min-h-[124px] flex flex-col items-center justify-center gap-[5px] lg:gap-[12px] px-[24px] lg:px-[32px] py-[20px] lg:py-[32px] rounded-[5px] bg-ds-accent text-ds-white text-center leading-[1.2]">
+                <template x-if="results.savings >= 0">
+                    <div class="flex flex-col items-center gap-[5px] lg:gap-[12px]">
+                        <div class="text-[11px] tracking-[-0.11px] lg:text-ds-14 lg:tracking-[-0.14px]">
+                            <?php echo esc_html($mode['savings_label'] ?? ''); ?>
+                        </div>
+                        <div class="font-medium text-ds-28 tracking-[-0.56px] lg:text-[32px] lg:tracking-[-0.64px]"
+                            x-text="formatCurrency(results.savings)"></div>
+                    </div>
+                </template>
+                <template x-if="results.savings < 0">
+                    <div class="text-[13px] lg:text-ds-16 font-medium leading-[1.4]">
+                        <?php echo esc_html(!empty($mode['no_savings_text']) ? $mode['no_savings_text'] : $default_no_savings_text); ?>
+                    </div>
+                </template>
             </div>
         </div>
     </div>
