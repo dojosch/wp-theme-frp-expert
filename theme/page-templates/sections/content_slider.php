@@ -11,7 +11,7 @@ $content_id = get_sub_field('content_id');
 <div class="relative max-w-[1500px] mx-auto flex flex-col">
     <?php if( !empty($slides) ): ?>
     <div class="px-[20px] pt-[20px] lg:px-[40px] lg:pt-[71px]">
-        <div class="grid lg:grid-cols-[701fr_719fr] lg:min-h-[725px] rounded-[3px] lg:rounded-[5px] overflow-hidden text-ds-main" x-data="dsContentSlider">
+        <div class="grid lg:grid-cols-[701fr_719fr] rounded-[3px] lg:rounded-[5px] overflow-hidden text-ds-main" x-data="dsContentSlider">
             <div class="swiper min-w-0 w-full h-[363px] lg:h-auto" x-ref="swiper">
                 <div class="swiper-wrapper">
                     <?php foreach( $slides as $slide ): ?>
