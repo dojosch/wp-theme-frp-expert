@@ -2,7 +2,7 @@
 
 <?php echo ds_open_section('text-ds-main pb-[25px] lg:pb-[50px]'); ?>
 <div class="relative bg-ds-main text-ds-white">
-    <div class="max-w-[1500px] mx-auto flex flex-col-reverse lg:flex-row lg:min-h-[527px] 2xl:min-h-[700px]">
+    <div class="max-w-[1500px] mx-auto flex flex-col-reverse lg:flex-row">
         <div class="ds-section mx-0 py-[85px] lg:pt-[73px] lg:pb-[73px] lg:w-2/3 flex flex-col gap-[10px] lg:gap-[20px]">
             <?php
             ds_render_component('heading', [
@@ -23,7 +23,7 @@
         <?php
         ds_render_component('image', [
             'image'     => ds_get_image_data_from_sub_field('image', 'full'),
-            'css_class' => 'w-full min-h-0 aspect-[390/411] object-cover object-bottom lg:absolute lg:top-0 lg:right-0 lg:h-full lg:w-[calc(50%_-_min(100%,1500px)_/_6)] lg:aspect-auto',
+            'css_class' => 'w-full aspect-[390/411] object-cover object-bottom lg:absolute lg:top-0 lg:right-0 lg:h-full lg:w-[calc(50%_-_min(100%,1500px)_/_6)] lg:aspect-auto',
         ]);
         ?>
     </div>
